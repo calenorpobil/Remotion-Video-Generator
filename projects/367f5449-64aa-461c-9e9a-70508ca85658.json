@@ -1,0 +1,36 @@
+{
+  "name": "New Video Project",
+  "compositionId": "NewVideo",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "slides": [
+    {
+      "id": "slide-intro",
+      "type": "intro",
+      "duration": 3,
+      "text": "Welcome to My Video",
+      "subtitle": "Created with Video Editor",
+      "image": "images/Presentación Reino hongos infantil/Presentación Reino hongos infantil-24.png"
+    },
+    {
+      "id": "slide-content-1",
+      "type": "content",
+      "duration": 5,
+      "text": "Your first slide",
+      "image": "images/Presentación Reino hongos infantil/Presentación Reino hongos infantil-24.png"
+    },
+    {
+      "id": "slide-outro",
+      "type": "outro",
+      "duration": 3,
+      "text": "Thanks for watching!",
+      "subtitle": "Follow for more content",
+      "image": "images/Presentación Reino hongos infantil/Presentación Reino hongos infantil-24.png"
+    }
+  ],
+  "logo": "images/ava1.png",
+  "id": "367f5449-64aa-461c-9e9a-70508ca85658",
+  "createdAt": "2026-03-04T21:59:57.744Z",
+  "updatedAt": "2026-03-04T21:59:57.744Z"
+}

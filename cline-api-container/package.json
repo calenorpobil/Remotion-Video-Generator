@@ -1,0 +1,25 @@
+{
+  "name": "cline-video-creator-api",
+  "version": "1.0.0",
+  "description": "Docker container API for video creation using Cline CLI with Mimo v2",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5",
+    "multer": "^1.4.5-lts.1",
+    "uuid": "^9.0.0"
+  },
+  "keywords": [
+    "cline",
+    "video-creation",
+    "remotion",
+    "instagram",
+    "mimo"
+  ],
+  "author": "",
+  "license": "MIT"
+}

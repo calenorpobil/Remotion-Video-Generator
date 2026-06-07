@@ -6,26 +6,51 @@
   "license": "UNLICENSED",
   "private": true,
   "dependencies": {
+    "@dnd-kit/core": "^6.3.1",
+    "@dnd-kit/sortable": "^10.0.0",
+    "@dnd-kit/utilities": "^3.2.2",
+    "@fal-ai/client": "^1.9.3",
     "@remotion/cli": "4.0.422",
+    "@remotion/tailwind-v4": "4.0.422",
+    "@xenova/transformers": "^2.17.2",
+    "cors": "^2.8.6",
+    "express": "^5.2.1",
+    "multer": "^2.1.1",
     "react": "19.2.3",
     "react-dom": "19.2.3",
     "remotion": "4.0.422",
-    "@remotion/tailwind-v4": "4.0.422",
-    "tailwindcss": "4.0.0"
+    "tailwindcss": "4.0.0",
+    "uuid": "^13.0.0",
+    "zustand": "^5.0.11"
   },
   "devDependencies": {
     "@remotion/eslint-config-flat": "4.0.422",
+    "@tailwindcss/vite": "^4.2.1",
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/multer": "^2.0.0",
     "@types/react": "19.2.7",
+    "@types/react-dom": "^19.2.3",
+    "@types/uuid": "^10.0.0",
     "@types/web": "0.0.166",
+    "@vitejs/plugin-react": "^5.1.4",
+    "concurrently": "^9.2.1",
     "eslint": "9.19.0",
     "prettier": "3.6.0",
-    "typescript": "5.9.3"
+    "tsx": "^4.21.0",
+    "typescript": "5.9.3",
+    "vite": "^6.2.0"
   },
   "scripts": {
     "dev": "remotion studio",
     "build": "remotion bundle",
+    "render": "node render-video.js",
     "upgrade": "remotion upgrade",
-    "lint": "eslint src && tsc"
+    "lint": "eslint src && tsc",
+    "server": "npx tsx server/index.ts",
+    "dev:all": "concurrently \"npm run dev\" \"npm run server\"",
+    "editor": "vite src/editor --port 5173",
+    "editor:full": "concurrently \"npm run server\" \"npm run editor\""
   },
   "sideEffects": [
     "*.css"

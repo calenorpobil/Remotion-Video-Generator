@@ -1,0 +1,70 @@
+name: Render video
+
+# Renders the WebMakerVideo composition with Remotion and uploads the .mp4.
+#
+# Triggers:
+#   1. Manually from the Actions tab (workflow_dispatch) — paste a props JSON.
+#   2. Via the GitHub API (repository_dispatch, event type "render-video") —
+#      send { "event_type": "render-video", "client_payload": { "props": { ... } } }.
+#      This lets the web page kick off a render remotely.
+on:
+  workflow_dispatch:
+    inputs:
+      props:
+        description: "WebMakerVideo props as JSON (slides, audio, logo, durations…)"
+        required: true
+        type: string
+        default: >-
+          {"fps":30,"width":1080,"height":1920,"introDuration":3,"outroDuration":3,"slideDuration":3,"introTitle":"Tu título","introSubtitle":"Subtítulo","outroTitle":"¡Gracias!","outroSubtitle":"Link en bio","audio":null,"logo":"images/ava1.png","slides":[{"text":"Primer mensaje","image":"images/ava1.png"},{"text":"Segundo mensaje","image":"images/ava1.png"}]}
+  repository_dispatch:
+    types: [render-video]
+
+jobs:
+  render:
+    name: Render with Remotion
+    # Pinned to 22.04 so the apt package names below resolve (24.04 renames
+    # several of them to the *t64 variants).
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      # System libraries Remotion's headless Chromium needs to launch on Linux.
+      - name: Install Chromium dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            libnss3 libdbus-1-3 libatk1.0-0 libgbm-dev libasound2 \
+            libxrandr2 libxkbcommon-dev libxfixes3 libxcomposite1 \
+            libxdamage1 libatk-bridge2.0-0 libpango-1.0-0 libcairo2 libcups2
+
+      - name: Install dependencies
+        run: npm ci
+
+      # Downloads Chrome Headless Shell used by the renderer.
+      - name: Ensure browser
+        run: npx remotion browser ensure
+
+      # Write the incoming props to a file via Node to avoid any shell escaping
+      # issues with the JSON payload.
+      - name: Write props file
+        env:
+          PROPS_JSON: ${{ github.event.inputs.props || toJSON(github.event.client_payload.props) }}
+        run: node -e "require('fs').writeFileSync('render.props.json', process.env.PROPS_JSON || '{}')"
+
+      - name: Render video
+        run: npx remotion render WebMakerVideo out/video.mp4 --props=render.props.json
+
+      - name: Upload video artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: video-${{ github.run_id }}
+          path: out/video.mp4
+          if-no-files-found: error
+          retention-days: 30
